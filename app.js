@@ -3,7 +3,6 @@
   break: { label: "休息", duration: 5 * 60 * 1000 },
   longBreak: { label: "長休息", duration: 10 * 60 * 1000 },
 };
-const seasons = ["spring", "summer", "autumn", "winter"];
 const card = document.querySelector(".card");
 const dial = document.querySelector(".dial");
 const clock = document.querySelector("#clock");
@@ -27,8 +26,13 @@ function render() {
   const secondsText = String(seconds % 60).padStart(2, "0");
   clock.textContent = minutesText + ":" + secondsText;
   const progress = 1 - remaining / modes[mode].duration;
-  const season = seasons[Math.min(seasons.length - 1, Math.floor(progress * seasons.length))];
-  if (dial.dataset.season !== season) dial.dataset.season = season;
+  const night = progress >= 0.5;
+  const skyProgress = progress * 2 - (night ? 1 : 0);
+  const altitude = Math.sin(Math.PI * skyProgress);
+  card.classList.toggle("is-night", night);
+  dial.style.setProperty("--orbit-x", (16 + 68 * skyProgress) + "%");
+  dial.style.setProperty("--orbit-y", (57 - 44 * altitude) + "%");
+  dial.style.setProperty("--daylight", altitude * 100 + "%");
   dial.style.setProperty("--progress", progress * 100 + "%");
   toggle.textContent = deadline !== null ? "暫停" : remaining < modes[mode].duration ? "繼續" : "開始";
 }
