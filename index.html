@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>番茄鐘</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <h1>番茄鐘</h1>
+    <div class="modes" role="group" aria-label="計時模式">
+      <button type="button" data-mode="focus" aria-pressed="true">專注</button>
+      <button type="button" data-mode="break" aria-pressed="false">休息</button>
+      <button type="button" data-mode="longBreak" aria-pressed="false">長休息</button>
+    </div>
+    <div class="dial" data-season="spring">
+      <div class="window-view" aria-hidden="true">
+        <span class="window-sun"></span>
+        <span class="window-hill"></span>
+        <span class="window-tree"></span>
+        <span class="window-weather"></span>
+      </div>
+      <span id="clock" role="timer">25:00</span>
+    </div>
+    <div class="controls">
+      <button type="button" id="toggle">開始</button>
+      <button type="button" id="reset">重設</button>
+    </div>
+    <p id="status" role="status">準備專注</p>
+    <p class="count">已完成 <strong id="count">0</strong> 輪專注</p>
+    <form id="duration-form">
+      <label for="duration">自訂專注時間（分鐘）</label>
+      <div class="duration-controls">
+        <input id="duration" type="number" min="1" max="999" step="1" required value="25">
+        <button type="submit">套用</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
